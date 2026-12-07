@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Rooms - ONEWORLD</title>
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --nav-bg: #001122;
+            --accent-cyan: #00e5ff;
+            --text-light: #ffffff;
+            --card-border: #1e2d3d;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 70px;
+        }
+        header {
+            background: var(--nav-bg);
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-cyan);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+        }
+        .rooms-container {
+            max-width: 800px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .room-card {
+            background: var(--nav-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1rem;
+            transition: border-color 0.2s;
+        }
+        .room-card:hover {
+            border-color: var(--accent-cyan);
+        }
+        .live-badge {
+            display: inline-block;
+            background: #ff2a55;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+        .room-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+        }
+        .room-meta {
+            font-size: 0.85rem;
+            color: #a0b3c6;
+            margin-bottom: 0.8rem;
+        }
+        .join-btn {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--card-border);
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        nav a.active {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Live Voice Rooms</h1>
+</header>
+
+<div class="rooms-container">
+    <div class="room-card">
+        <span class="live-badge">LIVE</span>
+        <div class="room-title">Global Hangout</div>
+        <div class="room-meta">14 listeners • English & বাংলা</div>
+        <a href="#" class="join-btn">Join Room</a>
+    </div>
+    <div class="room-card">
+        <span class="live-badge">LIVE</span>
+        <div class="room-title">Language Exchange</div>
+        <div class="room-meta">8 listeners • Practice Speaking</div>
+        <a href="#" class="join-btn">Join Room</a>
+    </div>
+    <div class="room-card">
+        <span class="live-badge">LIVE</span>
+        <div class="room-title">Tech & Coding Talk</div>
+        <div class="room-meta">11 listeners • Web Dev</div>
+        <a href="#" class="join-btn">Join Room</a>
+    </div>
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="feed.html">Feed</a>
+    <a href="liverooms.html" class="active">Live</a>
+    <a href="messages.html">Messages</a>
+    <a href="profile.html">Profile</a>
+</nav>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAAv-ATyvKORo-DZJaTQQE2npXco4xuNYw",
+  authDomain: "oneworld-7d1c3.firebaseapp.com",
+  projectId: "oneworld-7d1c3",
+  storageBucket: "oneworld-7d1c3.firebasestorage.app",
+  messagingSenderId: "663933552898",
+  appId: "1:663933552898:web:5acd63050e7f4c38de9a1b",
+  measurementId: "G-1PQTFEPTHH"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+</body>
+</html>

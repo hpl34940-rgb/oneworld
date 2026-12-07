@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Feed - ONEWORLD</title>
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --card-bg: #0d152a;
+            --nav-bg: #080f21;
+            --accent-cyan: #00f5ff;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: var(--nav-bg);
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-cyan);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 1.2rem;
+        }
+
+        /* নতুন পোস্ট তৈরি করার বক্স */
+        .create-post {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .create-post textarea {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            padding: 12px;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .create-post textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .post-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-post {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-post:hover {
+            opacity: 0.85;
+        }
+
+        /* ফিড কার্ড ডিজাইন */
+        .feed-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .feed-card:hover {
+            border-color: rgba(0, 245, 255, 0.4);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 12px;
+        }
+
+        .user-info h4 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .user-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .post-body {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .post-tag {
+            display: inline-block;
+            background: rgba(0, 245, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.8rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover, .action-btn.liked {
+            color: var(--accent-cyan);
+        }
+
+        /* নিচের নেভিগেশন বার */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Global Feed</h1>
+    </header>
+
+    <div class="container">
+        <!-- নতুন পোস্ট করার অংশ -->
+        <div class="create-post">
+            <textarea id="postInput" rows="3" placeholder="Share something with the world..."></textarea>
+            <div class="post-controls">
+                <button class="btn-post" onclick="addPost()">Post</button>
+            </div>
+        </div>
+
+        <!-- পোস্ট লিস্ট -->
+        <div id="feedList">
+            <!-- স্যাম্পল পোস্ট ১ -->
+            <div class="feed-card">
+                <div class="post-header">
+                    <div class="avatar">A</div>
+                    <div class="user-info">
+                        <h4>Alex Rivera</h4>
+                        <span>Spain • 15 mins ago</span>
+                    </div>
+                </div>
+                <div class="post-tag">🌍 Languages</div>
+                <div class="post-body">
+                    Looking for someone to practice English with! I can help you learn Spanish in return. Let's connect!
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">❤️ <span>14</span> Likes</button>
+                    <button class="action-btn">💬 Comment</button>
+                    <button class="action-btn">🔗 Share</button>
+                </div>
+            </div>
+
+            <!-- স্যাম্পল পোস্ট ২ -->
+            <div class="feed-card">
+                <div class="post-header">
+                    <div class="avatar">S</div>
+                    <div class="user-info">
+                        <h4>Sakura Tanaka</h4>
+                        <span>Japan • 1 hour ago</span>
+                    </div>
+                </div>
+                <div class="post-tag">💻 Tech</div>
+                <div class="post-body">
+                    Just started building my first global web application! Excited to meet developers from different countries.
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">❤️ <span>29</span> Likes</button>
+                    <button class="action-btn">💬 Comment</button>
+                    <button class="action-btn">🔗 Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- বটম নেভিগেশন -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="feed.html" class="active">Feed</a>
+        <a href="explore.html">Explore</a>
+        <a href="Messages.html">Messages</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+    <script>
+        function addPost() {
+            const input = document.getElementById('postInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const feedList = document.getElementById('feedList');
+            const newPost = document.createElement('div');
+            newPost.className = 'feed-card';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="avatar">Y</div>
+                    <div class="user-info">
+                        <h4>You</h4>
+                        <span>Just now</span>
+                    </div>
+                </div>
+                <div class="post-tag">✨ Global</div>
+                <div class="post-body">${text}</div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)">❤️ <span>0</span> Likes</button>
+                    <button class="action-btn">💬 Comment</button>
+                    <button class="action-btn">🔗 Share</button>
+                </div>
+            `;
+
+            feedList.prepend(newPost);
+            input.value = '';
+        }
+
+        function toggleLike(btn) {
+            const countSpan = btn.querySelector('span');
+            let count = parseInt(countSpan.innerText);
+            if (btn.classList.contains('liked')) {
+                btn.classList.remove('liked');
+                countSpan.innerText = count - 1;
+            } else {
+                btn.classList.add('liked');
+                countSpan.innerText = count + 1;
+            }
+        }
+    </script>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAAv-ATyvKORo-DZJaTQQE2npXco4xuNYw",
+  authDomain: "oneworld-7d1c3.firebaseapp.com",
+  projectId: "oneworld-7d1c3",
+  storageBucket: "oneworld-7d1c3.firebasestorage.app",
+  messagingSenderId: "663933552898",
+  appId: "1:663933552898:web:5acd63050e7f4c38de9a1b",
+  measurementId: "G-1PQTFEPTHH"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);</body>
+</html>
